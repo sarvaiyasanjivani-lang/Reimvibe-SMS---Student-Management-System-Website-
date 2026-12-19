@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Examination Dashboard — Reimvibe-SMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="appSidebar">
+        <div class="sidebar-header">
+          <div class="brand-mark"><div class="brand-icon">R</div><div><p class="font-display" style="font-size: 0.95rem; font-weight: 700;">Reimvibe-SMS</p><p style="font-size: 0.7rem; color: #bfdbfe;">Learn · Grow · Excel</p></div></div>
+          <button class="menu-toggle-btn" type="button" data-toggle-sidebar style="color: #0f172a;">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+          <a class="nav-link" href="users.html">Users</a>
+          <a class="nav-link" href="fees.html">Fees</a>
+          <a class="nav-link" href="homework.html">Homework</a>
+          <a class="nav-link active" href="examination.html">Examination</a>
+          <a class="nav-link" href="reports.html">Reports</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="sidebar-footer"><a class="btn btn-blue" href="/" style="width: 100%; font-size: 0.78rem;">Open Live Full-Stack App</a></div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button class="menu-toggle-btn" type="button" data-toggle-sidebar>☰</button>
+            <h1 class="font-display" style="font-size: 1.15rem; font-weight: 700;">Examination Management</h1>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-outline" type="button" data-open-modal="uploadPaperModal">Upload Old Paper</button>
+            <button class="btn btn-primary" type="button" data-open-modal="addExamModal">+ Add Examination</button>
+          </div>
+        </header>
+
+        <main class="main-content animate-enter">
+          <section class="hero-banner">
+            <h2>Examination Dashboard</h2>
+            <p>Organize term examinations, publish schedules, archive old question papers, and evaluate student results.</p>
+          </section>
+
+          <div class="tabs" data-tab-group="exams">
+            <button class="tab-btn active" type="button" data-tab-target="examListPanel">Exam List</button>
+            <button class="tab-btn" type="button" data-tab-target="examSchedulePanel">Exam Schedule</button>
+            <button class="tab-btn" type="button" data-tab-target="oldPapersPanel">Old Question Papers</button>
+            <button class="tab-btn" type="button" data-tab-target="examResultsPanel">Examination Results</button>
+          </div>
+
+          <section id="examListPanel" data-tab-panel="exams" class="card card-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Examination</th><th>Term</th><th>Class</th><th>Start Date</th><th>Max Marks</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Annual Final Examination</strong></td><td>Term 2 · 2026</td><td>Class 10</td><td>2026-11-28</td><td>100</td><td class="status-text-warn">Upcoming</td></tr>
+                  <tr><td><strong>Physics Mid-Term</strong></td><td>Term 1 · 2026</td><td>Class 12</td><td>2026-12-02</td><td>100</td><td class="status-text-warn">Upcoming</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="examSchedulePanel" data-tab-panel="exams" class="card card-body" hidden>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Date</th><th>Subject</th><th>Class</th><th>Time Slot</th><th>Room</th></tr></thead>
+                <tbody>
+                  <tr><td>2026-11-28</td><td><strong>Mathematics</strong></td><td>Class 10</td><td>10:00 AM - 01:00 PM</td><td>Hall A-101</td></tr>
+                  <tr><td>2026-12-02</td><td><strong>Physics</strong></td><td>Class 12</td><td>09:30 AM - 12:30 PM</td><td>Hall B-204</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="oldPapersPanel" data-tab-panel="exams" class="card card-body" hidden>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Paper Title</th><th>Subject</th><th>Class</th><th>Year</th><th>Uploaded By</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Mathematics Final Board Paper 2025</strong></td><td>Mathematics</td><td>Class 10</td><td>2025</td><td>Neha Shah</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="examResultsPanel" data-tab-panel="exams" class="card card-body" hidden>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Roll No</th><th>Student</th><th>Subject</th><th>Marks</th><th>Grade</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>STU-102</td><td>Priya Patel</td><td>Mathematics</td><td>91 / 100</td><td>A+</td><td class="status-text-ok">Pass</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="addExamModal">
+      <div class="modal-dialog">
+        <div class="modal-header"><h3 class="font-display">Add Examination</h3><button class="btn btn-outline" type="button" data-close-modal>✕</button></div>
+        <div class="modal-body">
+          <form onsubmit="event.preventDefault(); this.closest('.modal-backdrop').classList.remove('open');">
+            <div class="form-group"><label class="form-label">Exam Title</label><input class="form-control" required placeholder="Term 2 Final Examination" /></div>
+            <div class="form-group"><label class="form-label">Class</label><input class="form-control" required placeholder="Class 10" /></div>
+            <div class="form-group"><label class="form-label">Start Date</label><input class="form-control" type="date" required /></div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Create Examination</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="uploadPaperModal">
+      <div class="modal-dialog">
+        <div class="modal-header"><h3 class="font-display">Upload Old Question Paper</h3><button class="btn btn-outline" type="button" data-close-modal>✕</button></div>
+        <div class="modal-body">
+          <form onsubmit="event.preventDefault(); this.closest('.modal-backdrop').classList.remove('open');">
+            <div class="form-group"><label class="form-label">Paper Title</label><input class="form-control" required placeholder="Mathematics 2025 Set A" /></div>
+            <div class="form-group"><label class="form-label">Select PDF / Document</label><input class="form-control" type="file" /></div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Upload Paper</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
