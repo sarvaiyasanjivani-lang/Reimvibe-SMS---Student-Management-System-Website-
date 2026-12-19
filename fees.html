@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fees Management — Reimvibe-SMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="appSidebar">
+        <div class="sidebar-header">
+          <div class="brand-mark">
+            <div class="brand-icon">R</div>
+            <div><p class="font-display" style="font-size: 0.95rem; font-weight: 700;">Reimvibe-SMS</p><p style="font-size: 0.7rem; color: #bfdbfe;">Learn · Grow · Excel</p></div>
+          </div>
+          <button class="menu-toggle-btn" type="button" data-toggle-sidebar style="color: #0f172a;">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+          <a class="nav-link" href="users.html">Users</a>
+          <a class="nav-link active" href="fees.html">Fees</a>
+          <a class="nav-link" href="homework.html">Homework</a>
+          <a class="nav-link" href="examination.html">Examination</a>
+          <a class="nav-link" href="reports.html">Reports</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+          <a class="btn btn-blue" href="/" style="width: 100%; font-size: 0.78rem;">Open Live Full-Stack App</a>
+          <a class="nav-link" href="login.html">Sign Out</a>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button class="menu-toggle-btn" type="button" data-toggle-sidebar>☰</button>
+            <h1 class="font-display" style="font-size: 1.15rem; font-weight: 700;">Fees Management</h1>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-primary" type="button" data-open-modal="collectFeeModal">+ Collect Fee</button>
+          </div>
+        </header>
+
+        <main class="main-content animate-enter">
+          <section class="kpi-grid">
+            <div class="card kpi-card"><div><p class="kpi-label">Total Collected</p><p class="kpi-value">₹18,45,000</p><p class="kpi-hint status-text-ok">↑ 12.5% from last month</p></div><div class="icon-box bg-emerald-soft">✓</div></div>
+            <div class="card kpi-card"><div><p class="kpi-label">Pending Fees</p><p class="kpi-value">₹2,40,000</p><p class="kpi-hint status-text-bad">86 students pending</p></div><div class="icon-box bg-rose-soft">!</div></div>
+            <div class="card kpi-card"><div><p class="kpi-label">This Month</p><p class="kpi-value">₹3,12,000</p><p class="kpi-hint">214 transactions</p></div><div class="icon-box bg-blue-soft">M</div></div>
+            <div class="card kpi-card"><div><p class="kpi-label">Collection Rate</p><p class="kpi-value">93%</p><p class="kpi-hint">1,248 total students</p></div><div class="icon-box bg-amber-soft">%</div></div>
+          </section>
+
+          <div class="tabs" data-tab-group="fees">
+            <button class="tab-btn active" type="button" data-tab-target="feesHistoryPanel">Fees History</button>
+            <button class="tab-btn" type="button" data-tab-target="pendingFeesPanel">Pending Fees</button>
+            <button class="tab-btn" type="button" data-tab-target="feeStructurePanel">Fees Structure</button>
+          </div>
+
+          <section id="feesHistoryPanel" data-tab-panel="fees" class="card card-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Receipt No</th><th>Student</th><th>Class</th><th>Method</th><th>Amount</th><th>Receipt</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td style="font-family: var(--font-mono);">NS-RCPT-2026-0144</td>
+                    <td>Rahul Sharma</td><td>Class 12-A</td><td>UPI</td><td><strong>₹12,500</strong></td>
+                    <td><button class="btn btn-outline" type="button" data-open-modal="receiptModal">View Receipt</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-family: var(--font-mono);">NS-RCPT-2026-0143</td>
+                    <td>Priya Patel</td><td>Class 10-A</td><td>Bank Transfer</td><td><strong>₹25,000</strong></td>
+                    <td><button class="btn btn-outline" type="button" data-open-modal="receiptModal">View Receipt</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="pendingFeesPanel" data-tab-panel="fees" class="card card-body" hidden>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Roll No</th><th>Student</th><th>Total Due</th><th>Paid</th><th>Pending</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>STU-102</td><td>Priya Patel (Class 10-A)</td><td>₹42,500</td><td>₹25,000</td><td class="status-text-bad">₹17,500</td>
+                    <td><button class="btn btn-primary" type="button" data-open-modal="collectFeeModal">Collect</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="feeStructurePanel" data-tab-panel="fees" class="card card-body" hidden>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Class</th><th>Tuition</th><th>Lab</th><th>Library</th><th>Exam</th><th>Total Fee</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Class 10</strong></td><td>₹32,000</td><td>₹4,500</td><td>₹2,000</td><td>₹4,000</td><td><strong>₹42,500</strong></td></tr>
+                  <tr><td><strong>Class 12</strong></td><td>₹38,000</td><td>₹6,000</td><td>₹2,500</td><td>₹4,500</td><td><strong>₹51,000</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="collectFeeModal">
+      <div class="modal-dialog">
+        <div class="modal-header"><h3 class="font-display">Collect Fee</h3><button class="btn btn-outline" type="button" data-close-modal>✕</button></div>
+        <div class="modal-body">
+          <form onsubmit="event.preventDefault(); this.closest('.modal-backdrop').classList.remove('open');">
+            <div class="form-group"><label class="form-label">Student</label><select class="form-control"><option>Priya Patel (Class 10-A)</option><option>Rahul Sharma (Class 12-A)</option></select></div>
+            <div class="form-group"><label class="form-label">Amount (₹)</label><input class="form-control" type="number" value="12500" /></div>
+            <div class="form-group"><label class="form-label">Payment Method</label><select class="form-control"><option>UPI</option><option>Bank Transfer</option><option>Cash</option><option>Card</option></select></div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Record Payment & Generate Receipt</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="receiptModal">
+      <div class="modal-dialog">
+        <div class="modal-header"><h3 class="font-display">Official Fee Receipt</h3><button class="btn btn-outline" type="button" data-close-modal>✕</button></div>
+        <div class="modal-body">
+          <p><strong>Reimvibe-SMS</strong> · Official Payment Receipt</p>
+          <p style="margin-top: 0.65rem;">Receipt No: <code>NS-RCPT-2026-0144</code></p>
+          <p style="margin-top: 0.35rem;">Student: Rahul Sharma · Class 12-A</p>
+          <p style="margin-top: 0.35rem;">Amount Paid: <strong>₹12,500</strong> (UPI)</p>
+          <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end; gap: 0.5rem;">
+            <button class="btn btn-outline" type="button" onclick="window.print()">Print Receipt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
