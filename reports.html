@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports Dashboard — Reimvibe-SMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="appSidebar">
+        <div class="sidebar-header">
+          <div class="brand-mark"><div class="brand-icon">R</div><div><p class="font-display" style="font-size: 0.95rem; font-weight: 700;">Reimvibe-SMS</p><p style="font-size: 0.7rem; color: #bfdbfe;">Learn · Grow · Excel</p></div></div>
+          <button class="menu-toggle-btn" type="button" data-toggle-sidebar style="color: #0f172a;">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+          <a class="nav-link" href="users.html">Users</a>
+          <a class="nav-link" href="fees.html">Fees</a>
+          <a class="nav-link" href="homework.html">Homework</a>
+          <a class="nav-link" href="examination.html">Examination</a>
+          <a class="nav-link active" href="reports.html">Reports</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="sidebar-footer"><a class="btn btn-blue" href="/" style="width: 100%; font-size: 0.78rem;">Open Live Full-Stack App</a></div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button class="menu-toggle-btn" type="button" data-toggle-sidebar>☰</button>
+            <h1 class="font-display" style="font-size: 1.15rem; font-weight: 700;">Reports & Export Center</h1>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-outline" type="button" onclick="window.print()">Print Report</button>
+            <a class="btn btn-primary" href="/">Export PDF / Excel / CSV</a>
+          </div>
+        </header>
+
+        <main class="main-content animate-enter">
+          <section class="hero-banner">
+            <h2>Reports Dashboard</h2>
+            <p>Generate and export institutional analytics across Students, Fees, Homework, and Examinations in PDF, Excel (.xlsx), and CSV.</p>
+          </section>
+
+          <div class="grid-2" style="margin-bottom: 1.5rem;">
+            <div class="card card-hover card-body">
+              <h3 class="font-display" style="font-size: 1.05rem;">Student Reports</h3>
+              <p style="font-size: 0.85rem; color: #64748b; margin: 0.45rem 0 1rem;">Complete student enrollment, roll numbers, classes, and contact records.</p>
+              <div style="display: flex; gap: 0.5rem;">
+                <a class="btn btn-outline" href="/">PDF</a>
+                <a class="btn btn-outline" href="/">Excel (.xlsx)</a>
+                <a class="btn btn-outline" href="/">CSV</a>
+              </div>
+            </div>
+            <div class="card card-hover card-body">
+              <h3 class="font-display" style="font-size: 1.05rem;">Fees Reports</h3>
+              <p style="font-size: 0.85rem; color: #64748b; margin: 0.45rem 0 1rem;">Collection totals, pending student fee ledgers, and receipt audits.</p>
+              <div style="display: flex; gap: 0.5rem;">
+                <a class="btn btn-outline" href="/">PDF</a>
+                <a class="btn btn-outline" href="/">Excel (.xlsx)</a>
+                <a class="btn btn-outline" href="/">CSV</a>
+              </div>
+            </div>
+            <div class="card card-hover card-body">
+              <h3 class="font-display" style="font-size: 1.05rem;">Homework Reports</h3>
+              <p style="font-size: 0.85rem; color: #64748b; margin: 0.45rem 0 1rem;">Assignment completion ratios, submissions, and review averages.</p>
+              <div style="display: flex; gap: 0.5rem;">
+                <a class="btn btn-outline" href="/">PDF</a>
+                <a class="btn btn-outline" href="/">Excel (.xlsx)</a>
+                <a class="btn btn-outline" href="/">CSV</a>
+              </div>
+            </div>
+            <div class="card card-hover card-body">
+              <h3 class="font-display" style="font-size: 1.05rem;">Examination Reports</h3>
+              <p style="font-size: 0.85rem; color: #64748b; margin: 0.45rem 0 1rem;">Subject-wise marks, calculated grades, and pass/fail summaries.</p>
+              <div style="display: flex; gap: 0.5rem;">
+                <a class="btn btn-outline" href="/">PDF</a>
+                <a class="btn btn-outline" href="/">Excel (.xlsx)</a>
+                <a class="btn btn-outline" href="/">CSV</a>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
