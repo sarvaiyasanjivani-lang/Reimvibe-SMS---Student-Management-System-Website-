@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings & Downloads — Reimvibe-SMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="appSidebar">
+        <div class="sidebar-header">
+          <div class="brand-mark"><div class="brand-icon">R</div><div><p class="font-display" style="font-size: 0.95rem; font-weight: 700;">Reimvibe-SMS</p><p style="font-size: 0.7rem; color: #bfdbfe;">Learn · Grow · Excel</p></div></div>
+          <button class="menu-toggle-btn" type="button" data-toggle-sidebar style="color: #0f172a;">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+          <a class="nav-link" href="users.html">Users</a>
+          <a class="nav-link" href="fees.html">Fees</a>
+          <a class="nav-link" href="homework.html">Homework</a>
+          <a class="nav-link" href="examination.html">Examination</a>
+          <a class="nav-link" href="reports.html">Reports</a>
+          <a class="nav-link active" href="settings.html">Settings</a>
+        </nav>
+        <div class="sidebar-footer"><a class="btn btn-blue" href="/" style="width: 100%; font-size: 0.78rem;">Open Live Full-Stack App</a></div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button class="menu-toggle-btn" type="button" data-toggle-sidebar>☰</button>
+            <h1 class="font-display" style="font-size: 1.15rem; font-weight: 700;">Settings & Project Deliverables</h1>
+          </div>
+          <a class="btn btn-primary" href="/">Download Live ZIP & PDF</a>
+        </header>
+
+        <main class="main-content animate-enter">
+          <section class="hero-banner">
+            <h2>Settings</h2>
+            <p>Manage Admin Profile, Edit Profile, Change Password, College Settings, Notification Preferences, Database Backup, and Source ZIP Downloads.</p>
+          </section>
+
+          <div class="tabs" data-tab-group="settings">
+            <button class="tab-btn active" type="button" data-tab-target="profileTab">Admin Profile</button>
+            <button class="tab-btn" type="button" data-tab-target="editProfileTab">Edit Profile</button>
+            <button class="tab-btn" type="button" data-tab-target="passwordTab">Change Password</button>
+            <button class="tab-btn" type="button" data-tab-target="collegeTab">College Settings</button>
+            <button class="tab-btn" type="button" data-tab-target="notifTab">Notifications</button>
+            <button class="tab-btn" type="button" data-tab-target="backupTab">Database Backup & ZIP</button>
+          </div>
+
+          <section id="profileTab" data-tab-panel="settings" class="card card-body">
+            <h3 class="font-display" style="margin-bottom: 0.75rem;">Admin Profile</h3>
+            <p><strong>Administrator:</strong> Sanjivani Sarvaiya</p>
+            <p style="margin-top: 0.4rem;"><strong>School:</strong> Reimvibe-SMS · Academic Year 2026-2027</p>
+          </section>
+
+          <section id="editProfileTab" data-tab-panel="settings" class="card card-body" hidden>
+            <h3 class="font-display" style="margin-bottom: 0.75rem;">Edit Profile</h3>
+            <form style="max-width: 460px;">
+              <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" value="Sanjivani Sarvaiya" /></div>
+              <div class="form-group"><label class="form-label">Email</label><input class="form-control" value="admin@reimvibe.edu" /></div>
+              <button class="btn btn-primary" type="button">Save Profile</button>
+            </form>
+          </section>
+
+          <section id="passwordTab" data-tab-panel="settings" class="card card-body" hidden>
+            <h3 class="font-display" style="margin-bottom: 0.75rem;">Change Password</h3>
+            <form style="max-width: 460px;">
+              <div class="form-group"><label class="form-label">Current Password</label><input class="form-control" type="password" /></div>
+              <div class="form-group"><label class="form-label">New Password</label><input class="form-control" type="password" /></div>
+              <button class="btn btn-primary" type="button">Update Password</button>
+            </form>
+          </section>
+
+          <section id="collegeTab" data-tab-panel="settings" class="card card-body" hidden>
+            <h3 class="font-display" style="margin-bottom: 0.75rem;">College Settings</h3>
+            <form style="max-width: 460px;">
+              <div class="form-group"><label class="form-label">Institution Name</label><input class="form-control" value="Reimvibe-SMS" /></div>
+              <div class="form-group"><label class="form-label">Academic Year</label><input class="form-control" value="2026-2027" /></div>
+              <button class="btn btn-primary" type="button">Save Settings</button>
+            </form>
+          </section>
+
+          <section id="notifTab" data-tab-panel="settings" class="card card-body" hidden>
+            <h3 class="font-display" style="margin-bottom: 0.75rem;">Notification Settings</h3>
+            <label style="display: block; margin-bottom: 0.5rem;"><input type="checkbox" checked /> Fee Payment Alerts</label>
+            <label style="display: block; margin-bottom: 0.5rem;"><input type="checkbox" checked /> Homework Submission Alerts</label>
+            <label style="display: block;"><input type="checkbox" checked /> Exam Schedule Reminders</label>
+          </section>
+
+          <section id="backupTab" data-tab-panel="settings" class="card card-body" hidden>
+            <h3 class="font-display" style="margin-bottom: 0.75rem;">Database Backup & Full Website ZIP</h3>
+            <p style="font-size: 0.88rem; color: #64748b; margin-bottom: 1rem;">
+              Sign into the live server-side portal to download the authenticated Full Website ZIP, HTML & CSS Website ZIP, System Documentation PDF, Android Studio ZIP, and JSON Database Backup.
+            </p>
+            <a class="btn btn-primary" href="/">Go to Live Authenticated Portal</a>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
