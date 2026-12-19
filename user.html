@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management — Reimvibe-SMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="appSidebar">
+        <div class="sidebar-header">
+          <div class="brand-mark">
+            <div class="brand-icon">R</div>
+            <div>
+              <p class="font-display" style="font-size: 0.95rem; font-weight: 700;">Reimvibe-SMS</p>
+              <p style="font-size: 0.7rem; color: #bfdbfe;">Learn · Grow · Excel</p>
+            </div>
+          </div>
+          <button class="menu-toggle-btn" type="button" data-toggle-sidebar style="color: #0f172a;">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+          <a class="nav-link active" href="users.html">Users</a>
+          <a class="nav-link" href="fees.html">Fees</a>
+          <a class="nav-link" href="homework.html">Homework</a>
+          <a class="nav-link" href="examination.html">Examination</a>
+          <a class="nav-link" href="reports.html">Reports</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+          <a class="btn btn-blue" href="/" style="width: 100%; font-size: 0.78rem;">Open Live Full-Stack App</a>
+          <a class="nav-link" href="login.html">Sign Out</a>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button class="menu-toggle-btn" type="button" data-toggle-sidebar aria-label="Menu">☰</button>
+            <h1 class="font-display" style="font-size: 1.15rem; font-weight: 700;">User Management</h1>
+          </div>
+          <button class="btn btn-primary" type="button" data-open-modal="addUserModal">+ Add new user</button>
+        </header>
+
+        <main class="main-content animate-enter">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">User Management</h2>
+              <p class="page-subtitle">Manage your school community, user profiles, and role permissions.</p>
+            </div>
+          </div>
+
+          <div class="tabs" data-tab-group="users">
+            <button class="tab-btn active" type="button" data-tab-target="userListPanel">User List (6)</button>
+            <button class="tab-btn" type="button" data-tab-target="rolesPanel">Roles & Permissions</button>
+          </div>
+
+          <section id="userListPanel" data-tab-panel="users" class="card card-body">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+              <input class="form-control" type="search" data-table-search="usersTable" placeholder="Search by name, email, or class..." style="max-width: 360px;" />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="usersTable">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Class / Dept</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Sanjivani Sarvaiya</strong><br /><span style="font-size: 0.75rem; color: #64748b;">admin@reimvibe.edu</span></td>
+                    <td>Admin</td>
+                    <td>Administration</td>
+                    <td class="status-text-ok">Active</td>
+                    <td>
+                      <button class="btn btn-outline" type="button" data-open-modal="userDetailsModal">Details</button>
+                      <button class="btn btn-outline" type="button" data-open-modal="editUserModal">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Neha Shah</strong><br /><span style="font-size: 0.75rem; color: #64748b;">neha.shah@reimvibe.edu</span></td>
+                    <td>Teacher</td>
+                    <td>Mathematics</td>
+                    <td class="status-text-ok">Active</td>
+                    <td>
+                      <button class="btn btn-outline" type="button" data-open-modal="userDetailsModal">Details</button>
+                      <button class="btn btn-outline" type="button" data-open-modal="editUserModal">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Priya Patel</strong><br /><span style="font-size: 0.75rem; color: #64748b;">priya.patel@reimvibe.edu</span></td>
+                    <td>Student</td>
+                    <td>Class 10-A</td>
+                    <td class="status-text-ok">Active</td>
+                    <td>
+                      <button class="btn btn-outline" type="button" data-open-modal="userDetailsModal">Details</button>
+                      <button class="btn btn-outline" type="button" data-open-modal="editUserModal">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rahul Sharma</strong><br /><span style="font-size: 0.75rem; color: #64748b;">rahul.sharma@reimvibe.edu</span></td>
+                    <td>Student</td>
+                    <td>Class 12-A</td>
+                    <td class="status-text-ok">Active</td>
+                    <td>
+                      <button class="btn btn-outline" type="button" data-open-modal="userDetailsModal">Details</button>
+                      <button class="btn btn-outline" type="button" data-open-modal="editUserModal">Edit</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="rolesPanel" data-tab-panel="users" class="card card-body" hidden>
+            <h3 class="font-display" style="font-size: 1.05rem; margin-bottom: 1rem;">Roles & Module Permissions</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Dashboard</th>
+                    <th>Users</th>
+                    <th>Fees</th>
+                    <th>Homework</th>
+                    <th>Exams</th>
+                    <th>Reports</th>
+                    <th>Settings</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Admin</strong></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked disabled /></td></tr>
+                  <tr><td><strong>Teacher</strong></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td></tr>
+                  <tr><td><strong>Accountant</strong></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td></tr>
+                  <tr><td><strong>Student</strong></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" checked /></td><td><input type="checkbox" /></td><td><input type="checkbox" /></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal-backdrop" id="addUserModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="font-display">Add New User</h3>
+          <button class="btn btn-outline" type="button" data-close-modal>✕</button>
+        </div>
+        <div class="modal-body">
+          <form onsubmit="event.preventDefault(); this.closest('.modal-backdrop').classList.remove('open');">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" required placeholder="e.g. Aarav Mehta" /></div>
+            <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" required placeholder="aarav@reimvibe.edu" /></div>
+            <div class="form-group"><label class="form-label">Role</label><select class="form-control"><option>Student</option><option>Teacher</option><option>Accountant</option><option>Admin</option></select></div>
+            <div class="form-group"><label class="form-label">Class / Department</label><input class="form-control" placeholder="Class 10-A" /></div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Create User</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div class="modal-backdrop" id="editUserModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="font-display">Edit User</h3>
+          <button class="btn btn-outline" type="button" data-close-modal>✕</button>
+        </div>
+        <div class="modal-body">
+          <form onsubmit="event.preventDefault(); this.closest('.modal-backdrop').classList.remove('open');">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" value="Priya Patel" /></div>
+            <div class="form-group"><label class="form-label">Status</label><select class="form-control"><option>Active</option><option>Inactive</option></select></div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Details Modal -->
+    <div class="modal-backdrop" id="userDetailsModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="font-display">User Details</h3>
+          <button class="btn btn-outline" type="button" data-close-modal>✕</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Name:</strong> Priya Patel</p>
+          <p style="margin-top: 0.45rem;"><strong>Email:</strong> priya.patel@reimvibe.edu</p>
+          <p style="margin-top: 0.45rem;"><strong>Role:</strong> Student · Class 10-A</p>
+          <p style="margin-top: 0.45rem;"><strong>Status:</strong> <span class="status-text-ok">Active</span></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
