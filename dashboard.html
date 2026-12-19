@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Reimvibe-SMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="appSidebar">
+        <div class="sidebar-header">
+          <div class="brand-mark">
+            <div class="brand-icon">R</div>
+            <div>
+              <p class="font-display" style="font-size: 0.95rem; font-weight: 700;">Reimvibe-SMS</p>
+              <p style="font-size: 0.7rem; color: #bfdbfe;">Learn · Grow · Excel</p>
+            </div>
+          </div>
+          <button class="menu-toggle-btn" type="button" data-toggle-sidebar style="color: #0f172a;">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-link active" href="dashboard.html">Dashboard</a>
+          <a class="nav-link" href="users.html">Users</a>
+          <a class="nav-link" href="fees.html">Fees</a>
+          <a class="nav-link" href="homework.html">Homework</a>
+          <a class="nav-link" href="examination.html">Examination</a>
+          <a class="nav-link" href="reports.html">Reports</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+          <a class="btn btn-blue" href="/" style="width: 100%; font-size: 0.78rem;">Open Live Full-Stack App</a>
+          <button class="nav-link" type="button" data-open-modal="logoutModal" style="border: none; background: transparent; cursor: pointer; text-align: left;">Sign Out</button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button class="menu-toggle-btn" type="button" data-toggle-sidebar aria-label="Menu">☰</button>
+            <h1 class="font-display" style="font-size: 1.15rem; font-weight: 700;">Dashboard</h1>
+          </div>
+          <span id="serverStatusText" style="font-size: 0.78rem; color: #475569; font-weight: 600;">Reimvibe-SMS HTML & CSS Edition</span>
+        </header>
+
+        <main class="main-content animate-enter">
+          <!-- KPI Row (Total Students, Total Teachers, Total Users, Total Fees, Pending Fees) -->
+          <section class="kpi-grid">
+            <div class="card card-hover kpi-card animate-enter delay-1">
+              <div>
+                <p class="kpi-label">Total Students</p>
+                <p class="kpi-value">1,248</p>
+                <p class="kpi-hint">Active enrolled students</p>
+              </div>
+              <div class="icon-box bg-indigo-soft">ST</div>
+            </div>
+            <div class="card card-hover kpi-card animate-enter delay-1">
+              <div>
+                <p class="kpi-label">Total Teachers</p>
+                <p class="kpi-value">86</p>
+                <p class="kpi-hint">Faculty & department leads</p>
+              </div>
+              <div class="icon-box bg-emerald-soft">TR</div>
+            </div>
+            <div class="card card-hover kpi-card animate-enter delay-2">
+              <div>
+                <p class="kpi-label">Total Users</p>
+                <p class="kpi-value">1,412</p>
+                <p class="kpi-hint">All portal accounts</p>
+              </div>
+              <div class="icon-box bg-blue-soft">US</div>
+            </div>
+            <div class="card card-hover kpi-card animate-enter delay-3">
+              <div>
+                <p class="kpi-label">Total Fees Collected</p>
+                <p class="kpi-value">₹18,45,000</p>
+                <p class="kpi-hint status-text-ok">93% fees received</p>
+              </div>
+              <div class="icon-box bg-emerald-soft">₹</div>
+            </div>
+            <div class="card card-hover kpi-card animate-enter delay-4">
+              <div>
+                <p class="kpi-label">Pending Fees</p>
+                <p class="kpi-value">₹2,40,000</p>
+                <p class="kpi-hint status-text-bad">86 students pending</p>
+              </div>
+              <div class="icon-box bg-rose-soft">!</div>
+            </div>
+          </section>
+
+          <!-- Middle 3-Column Row: Homework Stats, Upcoming Exams, Quick Actions -->
+          <section class="grid-3" style="margin-bottom: 1.5rem;">
+            <div class="card card-body animate-enter delay-2">
+              <h2 class="font-display" style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Homework Statistics</h2>
+              <div style="display: grid; gap: 0.9rem;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                    <span>Total Assigned</span><strong>142</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 100%; background: #4f46e5;"></div></div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                    <span>Submitted</span><strong class="status-text-ok">118</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 83%; background: #059669;"></div></div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                    <span>Pending</span><strong class="status-text-warn">24</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 17%; background: #d97706;"></div></div>
+                </div>
+              </div>
+              <p style="margin-top: 1rem; font-size: 0.85rem; color: #475569;">Completion Rate: <strong style="color: #4f46e5;">83%</strong></p>
+            </div>
+
+            <div class="card card-body animate-enter delay-3">
+              <h2 class="font-display" style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Upcoming Exams</h2>
+              <div style="display: grid; gap: 0.75rem;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 0.65rem; background: #faf5ff;">
+                  <div style="text-align: center; min-width: 44px;">
+                    <strong style="display: block; font-size: 0.95rem; color: #6d28d9;">28</strong>
+                    <span style="font-size: 0.68rem; color: #7c3aed;">NOV</span>
+                  </div>
+                  <div>
+                    <p style="font-size: 0.88rem; font-weight: 600;">Mathematics Final</p>
+                    <p style="font-size: 0.75rem; color: #64748b;">Class 10 · 10:00 AM</p>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 0.65rem; background: #eff6ff;">
+                  <div style="text-align: center; min-width: 44px;">
+                    <strong style="display: block; font-size: 0.95rem; color: #1d4ed8;">02</strong>
+                    <span style="font-size: 0.68rem; color: #2563eb;">DEC</span>
+                  </div>
+                  <div>
+                    <p style="font-size: 0.88rem; font-weight: 600;">Physics Mid-Term</p>
+                    <p style="font-size: 0.75rem; color: #64748b;">Class 12 · 09:30 AM</p>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 0.65rem; background: #ecfdf5;">
+                  <div style="text-align: center; min-width: 44px;">
+                    <strong style="display: block; font-size: 0.95rem; color: #047857;">05</strong>
+                    <span style="font-size: 0.68rem; color: #059669;">DEC</span>
+                  </div>
+                  <div>
+                    <p style="font-size: 0.88rem; font-weight: 600;">English Literature</p>
+                    <p style="font-size: 0.75rem; color: #64748b;">Class 11 · 11:00 AM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-body animate-enter delay-4">
+              <h2 class="font-display" style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Quick Actions</h2>
+              <div style="display: grid; gap: 0.65rem;">
+                <a class="btn btn-outline" href="users.html" style="justify-content: flex-start; background: #eff6ff; color: #1d4ed8; border-color: #dbeafe;">+ Add User</a>
+                <a class="btn btn-outline" href="fees.html" style="justify-content: flex-start; background: #ecfdf5; color: #047857; border-color: #d1fae5;">₹ Collect Fees</a>
+                <a class="btn btn-outline" href="homework.html" style="justify-content: flex-start; background: #fffbeb; color: #b45309; border-color: #fef3c7;">Create Homework</a>
+                <a class="btn btn-outline" href="examination.html" style="justify-content: flex-start; background: #faf5ff; color: #6d28d9; border-color: #ede9fe;">Upload Old Paper</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Recent Activities -->
+          <section class="card card-body animate-enter delay-4">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <h2 class="font-display" style="font-size: 1rem; font-weight: 700;">Recent Activities</h2>
+              <a href="reports.html" style="font-size: 0.8rem; font-weight: 600; color: #4f46e5;">View All</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <tbody>
+                  <tr>
+                    <td><strong>New student registered</strong><br /><span style="font-size: 0.75rem; color: #64748b;">Priya Patel · Class 10-A</span></td>
+                    <td style="text-align: right; color: #64748b;">2 hours ago</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fee collected</strong><br /><span style="font-size: 0.75rem; color: #64748b;">Rahul Sharma · ₹12,500</span></td>
+                    <td style="text-align: right; color: #64748b;">4 hours ago</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Old paper uploaded</strong><br /><span style="font-size: 0.75rem; color: #64748b;">Mathematics Final 2024</span></td>
+                    <td style="text-align: right; color: #64748b;">Yesterday</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Homework assigned</strong><br /><span style="font-size: 0.75rem; color: #64748b;">Quadratic Equations · Class 10</span></td>
+                    <td style="text-align: right; color: #64748b;">Yesterday</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+
+        <footer class="site-footer">
+          <span>© 2026 Reimvibe-SMS. All rights reserved.</span>
+          <a href="settings.html" style="color: #2563eb; font-weight: 600;">ZIP, PDF & Android App Downloads</a>
+        </footer>
+      </div>
+    </div>
+
+    <nav class="mobile-bottom-nav">
+      <a class="active" href="dashboard.html">Home</a>
+      <a href="fees.html">Fees</a>
+      <a href="homework.html">Homework</a>
+      <a href="examination.html">Exams</a>
+      <button type="button" data-toggle-sidebar>More</button>
+    </nav>
+
+    <div class="modal-backdrop" id="logoutModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="font-display">Confirm Sign Out</h3>
+          <button class="btn btn-outline" type="button" data-close-modal>✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1.25rem;">Are you sure you want to end your current session?</p>
+          <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+            <button class="btn btn-outline" type="button" data-close-modal>Cancel</button>
+            <a class="btn btn-danger" href="login.html">Sign Out</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
