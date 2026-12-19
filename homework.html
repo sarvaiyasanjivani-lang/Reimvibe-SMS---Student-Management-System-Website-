@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homework Management — Reimvibe-SMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="appSidebar">
+        <div class="sidebar-header">
+          <div class="brand-mark"><div class="brand-icon">R</div><div><p class="font-display" style="font-size: 0.95rem; font-weight: 700;">Reimvibe-SMS</p><p style="font-size: 0.7rem; color: #bfdbfe;">Learn · Grow · Excel</p></div></div>
+          <button class="menu-toggle-btn" type="button" data-toggle-sidebar style="color: #0f172a;">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+          <a class="nav-link" href="users.html">Users</a>
+          <a class="nav-link" href="fees.html">Fees</a>
+          <a class="nav-link active" href="homework.html">Homework</a>
+          <a class="nav-link" href="examination.html">Examination</a>
+          <a class="nav-link" href="reports.html">Reports</a>
+          <a class="nav-link" href="settings.html">Settings</a>
+        </nav>
+        <div class="sidebar-footer"><a class="btn btn-blue" href="/" style="width: 100%; font-size: 0.78rem;">Open Live Full-Stack App</a></div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <button class="menu-toggle-btn" type="button" data-toggle-sidebar>☰</button>
+            <h1 class="font-display" style="font-size: 1.15rem; font-weight: 700;">Homework Dashboard</h1>
+          </div>
+          <button class="btn btn-primary" type="button" data-open-modal="addHomeworkModal">+ Add Homework</button>
+        </header>
+
+        <main class="main-content animate-enter">
+          <section class="kpi-grid">
+            <div class="card kpi-card"><div><p class="kpi-label">Active Homework</p><p class="kpi-value">12</p><p class="kpi-hint">3 due this week</p></div><div class="icon-box bg-indigo-soft">HW</div></div>
+            <div class="card kpi-card"><div><p class="kpi-label">Total Submissions</p><p class="kpi-value">286</p><p class="kpi-hint">+24 this week</p></div><div class="icon-box bg-blue-soft">SB</div></div>
+            <div class="card kpi-card"><div><p class="kpi-label">Pending Reviews</p><p class="kpi-value">18</p><p class="kpi-hint status-text-warn">Needs attention</p></div><div class="icon-box bg-amber-soft">RV</div></div>
+            <div class="card kpi-card"><div><p class="kpi-label">Reviewed</p><p class="kpi-value">94%</p><p class="kpi-hint status-text-ok">Across all classes</p></div><div class="icon-box bg-emerald-soft">✓</div></div>
+          </section>
+
+          <div class="tabs" data-tab-group="hw">
+            <button class="tab-btn active" type="button" data-tab-target="hwListPanel">Homework List</button>
+            <button class="tab-btn" type="button" data-tab-target="hwSubmissionsPanel">Submission List & Review</button>
+          </div>
+
+          <section id="hwListPanel" data-tab-panel="hw" class="card card-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Assignment Title</th><th>Subject</th><th>Class</th><th>Due Date</th><th>Max Marks</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Quadratic Equations Worksheet</strong></td><td>Mathematics</td><td>Class 10-A</td><td>2026-12-18</td><td>25</td>
+                    <td>
+                      <button class="btn btn-outline" type="button" data-open-modal="hwDetailsModal">Details</button>
+                      <button class="btn btn-outline" type="button" data-open-modal="addHomeworkModal">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Electromagnetic Induction Lab Notes</strong></td><td>Physics</td><td>Class 12-A</td><td>2026-12-20</td><td>30</td>
+                    <td>
+                      <button class="btn btn-outline" type="button" data-open-modal="hwDetailsModal">Details</button>
+                      <button class="btn btn-outline" type="button" data-open-modal="addHomeworkModal">Edit</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="hwSubmissionsPanel" data-tab-panel="hw" class="card card-body" hidden>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Student</th><th>Assignment</th><th>Status</th><th>Marks</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td>Priya Patel</td><td>Quadratic Equations Worksheet</td><td class="status-text-warn">Submitted</td><td>Pending</td>
+                    <td><button class="btn btn-primary" type="button" data-open-modal="reviewSubModal">Review & Grade</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="addHomeworkModal">
+      <div class="modal-dialog">
+        <div class="modal-header"><h3 class="font-display">Add / Edit Homework</h3><button class="btn btn-outline" type="button" data-close-modal>✕</button></div>
+        <div class="modal-body">
+          <form onsubmit="event.preventDefault(); this.closest('.modal-backdrop').classList.remove('open');">
+            <div class="form-group"><label class="form-label">Assignment Title</label><input class="form-control" required placeholder="Quadratic Equations Practice Set" /></div>
+            <div class="form-group"><label class="form-label">Subject</label><input class="form-control" required placeholder="Mathematics" /></div>
+            <div class="form-group"><label class="form-label">Class</label><input class="form-control" required placeholder="Class 10-A" /></div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Save Assignment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="hwDetailsModal">
+      <div class="modal-dialog">
+        <div class="modal-header"><h3 class="font-display">Homework Details</h3><button class="btn btn-outline" type="button" data-close-modal>✕</button></div>
+        <div class="modal-body">
+          <p><strong>Title:</strong> Quadratic Equations Worksheet</p>
+          <p style="margin-top: 0.45rem;"><strong>Teacher:</strong> Neha Shah · Mathematics · Class 10-A</p>
+          <p style="margin-top: 0.45rem; color: #475569;">Solve exercises 4.1 to 4.3 showing complete factoring and discriminant verification steps.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="reviewSubModal">
+      <div class="modal-dialog">
+        <div class="modal-header"><h3 class="font-display">Marks & Teacher Feedback</h3><button class="btn btn-outline" type="button" data-close-modal>✕</button></div>
+        <div class="modal-body">
+          <form onsubmit="event.preventDefault(); this.closest('.modal-backdrop').classList.remove('open');">
+            <div class="form-group"><label class="form-label">Marks Obtained (out of 25)</label><input class="form-control" type="number" value="23" max="25" /></div>
+            <div class="form-group"><label class="form-label">Feedback</label><textarea class="form-control" rows="3">Clear steps and accurate graph plotting.</textarea></div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Save Grade & Feedback</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
